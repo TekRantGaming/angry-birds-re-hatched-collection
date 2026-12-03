@@ -139,8 +139,8 @@ $playersZip = Join-Path $top "AngryBirdsCollection-v$Version-windows-x64.zip"
 if ($LASTEXITCODE -ne 0) { throw 'zipping the players release failed' }
 "{0,-48} {1,6:N1} MB  (players: the launcher and both programs)" -f (Split-Path -Leaf $playersZip), ((Get-Item $playersZip).Length / 1MB)
 
-# One SHA256SUMS.txt per release: Windows line ends, two spaces between hash and name. Run again after the Linux
-# files are added (-SumsOnly is not needed: tools/linux/build_appimage.sh rewrites both).
+# One SHA256SUMS.txt per release: Windows line ends, two spaces between hash and name. tools/linux/build_appimage.sh,
+# given this release folder, adds the Linux files and writes both again.
 foreach ($dir in $tag, $top) {
   $sums = Get-ChildItem $dir -File | Where-Object { $_.Extension -in '.zip', '.AppImage', '.xz' } | Sort-Object Name | ForEach-Object {
     "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
@@ -148,4 +148,4 @@ foreach ($dir in $tag, $top) {
   [IO.File]::WriteAllText((Join-Path $dir 'SHA256SUMS.txt'), (($sums -join "`r`n") + "`r`n"))
 }
 "Launcher exe SHA-256: $((Get-FileHash (Join-Path $launcherBuild 'angry_birds_launcher.exe')).Hash.ToLower())"
-"Next: tools/linux/build_appimage.sh $Version, then every file through VirusTotal before anything is published."
+"Next: tools/linux/build_appimage.sh $Version <appimagetool> $Out, then every file through VirusTotal before anything is published."

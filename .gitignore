@@ -17,6 +17,8 @@ tools/rexglue/
 tools/llvm/
 games/*/out/
 build/
+build-linux/
+build-linux-configure.log
 dist/
 
 # --- Test runs, captures, logs ---
