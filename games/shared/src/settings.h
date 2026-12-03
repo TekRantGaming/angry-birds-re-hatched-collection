@@ -26,6 +26,7 @@ class AbSettings : public rex::SettingOwner {
   // Gameplay and display.
   REX_SETTING(i32, frame_rate, 60, "Frame rate: 30, 60, 90, 120, or 0 for no limit", rex::Range{0, 1000});
   REX_SETTING(bool, skip_intros, true, "Skip the logos and intro movies at startup");
+  REX_SETTING(bool, show_fps, false, "Frame counter in the corner (F3 shows and hides it)");
 
   // Achievement pop ups: the SDK draws them; the chime is the collection's.
   REX_SETTING(bool, achievement_sound, true, "Play the achievement sound");

@@ -19,6 +19,7 @@ function(ab_game name)
     ${AB_SHARED_DIR}/achievement_chime.cpp
     ${AB_SHARED_DIR}/achievements_export.cpp
     ${AB_SHARED_DIR}/game_window.cpp
+    ${AB_SHARED_DIR}/frame_counter.cpp
   )
   rexglue_setup_host_library(${name}_common)
   target_include_directories(${name}_common PRIVATE ${AB_SHARED_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/src)

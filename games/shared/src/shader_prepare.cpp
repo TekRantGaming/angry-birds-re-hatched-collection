@@ -25,6 +25,7 @@
 //   message = <why it failed, in words for the player>
 //   step = <label>;<done>;<total>      one per step, in order
 
+#include "frame_counter.h"
 #include "shader_prepare.h"
 
 #include <algorithm>
@@ -384,6 +385,7 @@ void HideWindowsFromStart() {
 }
 
 void OnGuestFrame() {
+  CountGuestFrame();  // the frame counter (frame_counter.cpp)
   if (!g_preparing || g_first_frame_ms >= 0) return;
   int64_t none = -1;
   g_first_frame_ms.compare_exchange_strong(none, NowMs());

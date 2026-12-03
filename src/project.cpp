@@ -160,6 +160,13 @@ trg::hub::ProjectConfig AngryBirds() {
   classic.shader_args = {"--app.user_root={dir}/cache/shader-warmup", "--ui.fullscreen=false",
                          "--ui.window_width=640", "--ui.window_height=360"};
   classic.launch_args = "--abt_start_game=classic";
+  // The frame counter (games/shared/src/frame_counter.cpp), in place of v0.1.0's F3 overlay. Shared by the program's
+  // tiles, as its settings file is.
+  const trg::hub::ExtraSection frame_counter{
+      "Display", nullptr,
+      {trg::hub::ExtraToggle{"Frame counter", "Shows the game's frame rate in the corner. F3 shows and hides it while "
+                             "you play.", "show_fps", false}}};
+  classic.extra_sections = {frame_counter};
   // native_heights stays at its default (720): Trilogy does draw at 1080p itself in a 1080p video mode, but there its
   // menus run at about 49 FPS, while 720p times the draw scale holds 60 at 1440p and 4K too (28 Oct 2026).
   GameInfo seasons = classic;
@@ -194,6 +201,7 @@ trg::hub::ProjectConfig AngryBirds() {
   star_wars.prepares_shaders = true;
   star_wars.verifies_shaders = true;
   star_wars.shader_args = classic.shader_args;
+  star_wars.extra_sections = {frame_counter};
   p.games = {classic, seasons, rio, star_wars};
 
   // Releases: vX for players, packages-vX for the launcher's downloads (launcher2/README.md).

@@ -18,6 +18,7 @@
 #include "achievement_chime.h"
 #include "achievements_export.h"
 #include "addons.h"
+#include "frame_counter.h"
 #include "game_window.h"
 #include "generated/default/ab_trilogy_init.h"
 #include "paths.h"
@@ -93,6 +94,7 @@ class AbTrilogyApp : public rex::app::TitleApp {
       ab::BeginShaderPreparation();
     } else {
       ab::BringWindowForward(GetUI());
+      if (!GetUI().IsHeadless()) ab::AddFrameCounter(GetUI(), *registry_);
     }
     return {};
   }
