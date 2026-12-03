@@ -1,5 +1,7 @@
 #include <winver.h>
 
+1 ICON "icon.ico"
+
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION PROJECT_VERSION_COMMAS
 PRODUCTVERSION PROJECT_VERSION_COMMAS
@@ -11,10 +13,12 @@ BEGIN
     BLOCK "080904B0"
     BEGIN
       VALUE "CompanyName", "TekRantGaming"
-      VALUE "FileDescription", "Angry Birds: The Re-Hatched Collection"
+      VALUE "FileDescription", "Angry Birds: The Re-Hatched Collection launcher"
       VALUE "FileVersion", PROJECT_VERSION
       VALUE "ProductName", "Angry Birds: The Re-Hatched Collection"
       VALUE "ProductVersion", PROJECT_VERSION
+      VALUE "InternalName", "angry_birds_launcher"
+      VALUE "LegalCopyright", "Copyright (C) 2026 TekRantGaming. Angry Birds (C) Rovio Entertainment Corporation. Star Wars (C) Lucasfilm Ltd."
       VALUE "OriginalFilename", "angry_birds_launcher.exe"
     END
   END
