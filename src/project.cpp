@@ -187,7 +187,7 @@ trg::hub::ProjectConfig AngryBirds() {
       ImVec4(0.95f, 0.75f, 0.15f, 1.0f), "A long time ago, in a galaxy of pigs.", InstallSource::kDisc,
       34986, "grid/e6e7f1b78581818a296d2078d51d497b.png", "hero/7ce1b2bc1baf1b4ea2027e15fc2ed397.jpg",
       "logo/b578f2a52a0229873fefc2a4b06377fa.png",
-      "0.0.0.2", "Angry Birds Star Wars (USA) (En,Fr,De,Es,It,Pt).iso", "7,838,695,424 bytes",
+      "0.0.0.2", "Angry Birds Star Wars (USA, Europe) (En,Fr,De,Es,It,Pt).iso", "7,838,695,424 bytes",
       "076C847F6CCE7BB536D42937C05CB5EA2D02123A", "DE6427E7EE6B2A3381EA2D708381B6FC", "DAA8E8B0", "116000C4",
       "about 1.3 GB"};
   star_wars.console_frame_rate = 60;

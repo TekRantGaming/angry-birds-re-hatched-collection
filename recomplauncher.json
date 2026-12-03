@@ -1,0 +1,391 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Angry Birds: The Re-Hatched Collection",
+  "repo": "TekRantGaming/angry-birds-re-hatched-collection",
+  "inputs": [
+    {
+      "id": "disc1",
+      "label": "Your Angry Birds Trilogy disc image.",
+      "role": "disc",
+      "help": "A copy of your Xbox 360 disc (.iso). It holds Angry Birds Classic, Seasons and Rio.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "415608E4"
+        ]
+      }
+    },
+    {
+      "id": "update",
+      "label": "Title Update 2 for Angry Birds Trilogy.",
+      "role": "update",
+      "help": "On your console's drive: Cache/TU_10LC274_0000008000000.00000000000G2. The port is built on this update, so the Trilogy's games need it.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "415608E4"
+        ]
+      },
+      "sha256": "24bbef6abdce463cbbdfbf93dec9b247a17e040ea626d8d9bc39cf70aa9c05a6"
+    },
+    {
+      "id": "dlc1",
+      "label": "Anger Management (DLC)",
+      "role": "dlc",
+      "optional": true,
+      "help": "Either Trilogy pack, in any order: Content/0000000000000000/415608E4/00000002.",
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "415608E4"
+        ]
+      }
+    },
+    {
+      "id": "dlc2",
+      "label": "Fowl Tempered Pack (DLC)",
+      "role": "dlc",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file"
+        }
+      ],
+      "check": {
+        "ids": [
+          "415608E4"
+        ]
+      }
+    },
+    {
+      "id": "disc2",
+      "label": "Your Angry Birds Star Wars disc image.",
+      "role": "disc",
+      "help": "A copy of your Xbox 360 disc (.iso).",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        }
+      ],
+      "check": {
+        "ids": [
+          "41560901"
+        ]
+      }
+    }
+  ],
+  "prepare": {
+    "program": [
+      "angry_birds_launcher.exe",
+      "AngryBirdsCollection-x86_64.AppImage"
+    ],
+    "args": [
+      "--prepare",
+      "--game.ab_trilogy={input:disc1}",
+      "--update.ab_trilogy={input:update}",
+      "--dlc1.ab_trilogy={input:dlc1}",
+      "--dlc2.ab_trilogy={input:dlc2}",
+      "--game.ab_starwars={input:disc2}"
+    ],
+    "label": "Your games, the title update and DLC, then the shaders for your graphics card",
+    "done": [
+      "{data}/angry_birds.prepared"
+    ],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": [
+      "angry_birds_launcher.exe",
+      "AngryBirdsCollection-x86_64.AppImage"
+    ],
+    "args": [
+      "--play"
+    ]
+  },
+  "games": [
+    {
+      "id": "classic",
+      "name": "Angry Birds Classic",
+      "args": [
+        "--game-id=ab_classic"
+      ],
+      "title_id": "415608E4",
+      "inputs": [
+        "disc1",
+        "update",
+        "dlc1",
+        "dlc2"
+      ],
+      "saves": [
+        "{data}/games/ab_trilogy/user"
+      ]
+    },
+    {
+      "id": "seasons",
+      "name": "Angry Birds Seasons",
+      "args": [
+        "--game-id=ab_seasons"
+      ],
+      "title_id": "415608E4",
+      "inputs": [
+        "disc1",
+        "update",
+        "dlc1",
+        "dlc2"
+      ],
+      "saves": [
+        "{data}/games/ab_trilogy/user"
+      ]
+    },
+    {
+      "id": "rio",
+      "name": "Angry Birds Rio",
+      "args": [
+        "--game-id=ab_rio"
+      ],
+      "title_id": "415608E4",
+      "inputs": [
+        "disc1",
+        "update",
+        "dlc1",
+        "dlc2"
+      ],
+      "saves": [
+        "{data}/games/ab_trilogy/user"
+      ]
+    },
+    {
+      "id": "starwars",
+      "name": "Angry Birds Star Wars",
+      "args": [
+        "--game-id=ab_starwars"
+      ],
+      "title_id": "41560901",
+      "inputs": [
+        "disc2"
+      ],
+      "saves": [
+        "{data}/games/ab_starwars/user"
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/games/ab_trilogy/user",
+    "{data}/games/ab_trilogy/ab_trilogy.toml",
+    "{data}/games/ab_starwars/user",
+    "{data}/games/ab_starwars/ab_starwars.toml"
+  ],
+  "settings": [
+    {
+      "id": "window",
+      "label": "Window",
+      "in": "args",
+      "help": "Fullscreen fills your screen. Windowed opens the game in a window.",
+      "choices": [
+        {
+          "label": "Fullscreen",
+          "args": [
+            "--ui.fullscreen=true"
+          ]
+        },
+        {
+          "label": "Windowed",
+          "args": [
+            "--ui.fullscreen=false"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "in": "args",
+      "help": "What the game draws at. 720p is the console's own; 1440p is sharp on a 1080p screen; 4K needs a fast graphics card.",
+      "choices": [
+        {
+          "label": "720p",
+          "args": [
+            "--resolution_scale=1"
+          ]
+        },
+        {
+          "label": "1440p",
+          "args": [
+            "--resolution_scale=2"
+          ]
+        },
+        {
+          "label": "4K",
+          "args": [
+            "--resolution_scale=3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame rate",
+      "in": "args",
+      "help": "The games keep the same speed at any frame rate. The console ran them at 60.",
+      "choices": [
+        {
+          "label": "30",
+          "args": [
+            "--ab_frame_rate=30"
+          ]
+        },
+        {
+          "label": "60",
+          "args": [
+            "--ab_frame_rate=60"
+          ]
+        },
+        {
+          "label": "90",
+          "args": [
+            "--ab_frame_rate=90"
+          ]
+        },
+        {
+          "label": "120",
+          "args": [
+            "--ab_frame_rate=120"
+          ]
+        },
+        {
+          "label": "No limit",
+          "args": [
+            "--ab_frame_rate=0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vsync",
+      "label": "VSync",
+      "in": "args",
+      "help": "Waits for your screen's refresh, so the picture never tears.",
+      "choices": [
+        {
+          "label": "On",
+          "args": [
+            "--gpu.vsync=true"
+          ]
+        },
+        {
+          "label": "Off",
+          "args": [
+            "--gpu.vsync=false"
+          ]
+        }
+      ]
+    }
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/games/ab_trilogy/game"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/games/ab_trilogy/user"
+      }
+    ],
+    "starwars_saves": [
+      {
+        "path": "{data}/games/ab_starwars/user"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/games/ab_trilogy/logs"
+      }
+    ],
+    "starwars_logs": [
+      {
+        "path": "{data}/games/ab_starwars/logs"
+      }
+    ],
+    "cache": [
+      {
+        "path": "{data}/games/ab_trilogy/cache"
+      }
+    ],
+    "starwars_cache": [
+      {
+        "path": "{data}/games/ab_starwars/cache"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Trilogy saves",
+      "help": "Classic, Seasons and Rio's saves and achievements.",
+      "open": "saves"
+    },
+    {
+      "id": "starwars_saves",
+      "label": "Star Wars saves",
+      "help": "Angry Birds Star Wars' saves and achievements.",
+      "open": "starwars_saves"
+    },
+    {
+      "id": "logs",
+      "label": "Trilogy logs",
+      "help": "The Trilogy's logs, for bug reports.",
+      "open": "logs"
+    },
+    {
+      "id": "starwars_logs",
+      "label": "Star Wars logs",
+      "help": "Star Wars' logs, for bug reports.",
+      "open": "starwars_logs"
+    },
+    {
+      "id": "shaders",
+      "label": "Trilogy shader cache",
+      "help": "Shaders the Trilogy has built. Clearing only helps if graphics look wrong after an update.",
+      "clear": "cache/shaders"
+    },
+    {
+      "id": "starwars_shaders",
+      "label": "Star Wars shader cache",
+      "help": "Shaders Star Wars has built. Clearing only helps if graphics look wrong after an update.",
+      "clear": "starwars_cache/shaders"
+    }
+  ],
+  "exit_codes": {
+    "3": "Angry Birds Trilogy needs its Title Update 2. Set it up again and pick the update.",
+    "4": "The game's files are missing. Set it up again on the game's page.",
+    "5": "The game could not be started. Install it again from the game's page."
+  },
+  "system": {
+    "windows": {
+      "version": "10"
+    },
+    "linux": {
+      "glibc": "2.38"
+    }
+  }
+}
