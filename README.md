@@ -2,15 +2,27 @@
 
 <img src="docs/images/header.jpg" alt="Angry Birds: The Re-Hatched Collection" width="100%">
 
+## Version 2.0 is out now
+
+</div>
+
+<div align="center">
+
 ### Angry Birds Classic, Seasons, Rio and Star Wars on PC, running natively, in one launcher made for the couch.
+
+**Version 2.0.0.** For Windows and Linux, with Title Update 2 and both Trilogy DLC packs, shaders built on your PC, and everything kept in one folder.
 
 [<img src="https://img.shields.io/badge/Download-Windows%20x64-ffc72c?style=for-the-badge&logo=windows&logoColor=white&labelColor=3a0a06" alt="Download for Windows" height="44">](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest)
 &nbsp;
+[<img src="https://img.shields.io/badge/Download-Linux-ffc72c?style=for-the-badge&logo=linux&logoColor=white&labelColor=3a0a06" alt="Download for Linux" height="44">](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest)
+&nbsp;
 [<img src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=3a0a06" alt="Join the Discord" height="44">](https://discord.gg/8eakYSvBZS)
+
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="44"></picture></a>
 
 [![Latest release](https://img.shields.io/github/v/release/TekRantGaming/angry-birds-re-hatched-collection?style=flat-square&label=release&color=ffc72c&labelColor=3a0a06)](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/TekRantGaming/angry-birds-re-hatched-collection/total?style=flat-square&color=e2231a&labelColor=3a0a06)](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-5b7a8c?style=flat-square&labelColor=3a0a06)
+![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Steam%20Deck-5b7a8c?style=flat-square&labelColor=3a0a06)
 ![Games](https://img.shields.io/badge/games-4-ffc72c?style=flat-square&labelColor=3a0a06)
 
 <br>
@@ -32,11 +44,13 @@
 
 | | | |
 | :--- | :--- | :--- |
-| 🐦 **All 4 games** in one launcher, from 2 discs | 🖥️ **Up to 4K**, at 30, 60, 90, 120 or an **unlimited** frame rate | ✨ **AMD FSR 1 and NVIDIA NIS** upscaling |
-| 🎮 **Any controller**, made for the couch | 🏆 **Achievements** with notifications in game, 50 per disc | ↩️ **Back to the launcher** any time: hold Back + Start, or Esc |
-| 💿 **Install from your own discs**, found on your PC by themselves | 🔄 **Updates itself** and every game | 💾 **Save backups** and restore in one click |
-| 🛋️ **A console style dashboard** with sounds, made for a controller | 🪟 **Borderless fullscreen**, windowed, any monitor | 🦍 **Other TRG Projects**, with King Kong Recompiled ready to install |
-| 🚂 **Add to Steam** with its own artwork, ready for Big Picture | ⏩ **Straight into the game**: logos and intro movies skipped, each Trilogy game starts on its own | 💬 **[Join the Discord](https://discord.gg/8eakYSvBZS)** right from Home |
+| 🐦 **All 4 games** in one launcher, from 2 discs | 🖥️ **Up to 4K**, at 30, 60, 90, 120 or an **unlimited** frame rate | 🧩 **Title Update 2** built in, and the **Anger Management** and **Fowl Tempered** DLC from your own copies |
+| 🚀 **No shader stutter**: shaders are built on your PC before you play | 📦 **Fully portable**: everything stays in the folder you unzip | 🐧 **Linux and Steam Deck** with a native AppImage |
+| 🎮 **Any controller**, made for the couch | 🏆 **Achievements** with a pop-up in game and the TRG chime | ↩️ **Back to the launcher** any time: hold Back + Start, or Esc |
+| 💿 **Install from your own discs**, found on your PC by themselves | 🔄 **Updates itself** and every game, keeping your saves | 💾 **Save backups** and restore in one click |
+| 🚂 **Add to Steam** with its own artwork, ready for Big Picture | ⏩ **Straight into the game**: logos and intro movies skipped, each Trilogy game starts on its own | 🕹️ **RecompLauncher** support |
+
+What changed in each version is on the [releases page](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases).
 
 <div align="center">
 
@@ -84,18 +98,28 @@
 
 <br>
 
+> [!NOTE]
+> **Playing v0.1.0?** Update from your launcher as usual. Version 2.0 installs into the same folder, keeps your installed games and settings, and copies your saves from `Documents`. Then add Title Update 2, which the Trilogy's games now need. See [Coming from v0.1.0](#coming-from-v010).
+
 ## Getting started
 
-**You need:** Windows 10 or 11 (64 bit) with a DirectX 12 graphics card, a controller, and a disc image you made from your own disc for each game you want to play (see [Which discs you need](#which-discs-you-need)).
+**You need:** Windows 10 or 11 (64 bit) with a DirectX 12 graphics card, **or** 64 bit Linux with Vulkan (glibc 2.38 or newer: Ubuntu 24.04, Fedora 39, SteamOS 3.6, Bazzite and later), a controller, and your own copies of the game files below (see [Which files you need](#which-files-you-need)).
 
-1. Download **AngryBirdsCollection-...-windows-x64.zip** from the [latest release](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest) and unzip it anywhere. It holds the launcher and both programs, and everything stays in that folder, so it's portable.
+1. Download **AngryBirdsCollection-v...-windows-x64.zip** from the [latest release](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest) and unzip it anywhere you can write to (not Program Files). On Linux, see [Linux and Steam Deck](#linux-and-steam-deck).
 2. Run **angry_birds_launcher.exe**. It opens in fullscreen on Home. Windows may warn about an unknown publisher the first time: choose **More info**, then **Run anyway**.
-3. Pick a game and press **Play**. The first time, the launcher asks for your disc image of that game: it finds disc images on your PC by itself (or choose the file), checks the disc and copies the game files next to the game. One Angry Birds Trilogy disc installs Classic, Seasons and Rio together.
-4. Press **Play** again, and from then on it starts straight away, skipping the logos, right on the game you picked.
+3. Pick a game and press **Play**. The first time, the launcher asks for your files: it finds your disc images on your PC by itself (or choose the file), checks each file and installs it. For Classic, Seasons and Rio it then asks for Title Update 2 and any DLC packs: one Angry Birds Trilogy disc sets up all three. Then it builds the shaders, out of sight.
+4. Press **Play** again, and from then on each game starts straight away, skipping the logos, right on the game you picked.
 
-While you play, **hold Back and Start** on the controller, or **hold Esc**, to come back to the launcher. **No game files are included**: they come from your own discs. Your saves are kept in `Documents\ab_trilogy` (Classic, Seasons and Rio) and `Documents\ab_starwars`.
+While you play, **hold Back and Start** on the controller, or **hold Esc**, to come back to the launcher. **No game files are included**: they come from your own discs. Everything the collection writes (your game files, settings, saves, logs and shader caches) stays inside the folder you unzipped, so you can move or copy the whole folder to another drive or PC, and deleting it leaves nothing behind.
 
-### Which discs you need
+### Which files you need
+
+| | Required | What it is |
+| --- | :---: | --- |
+| Angry Birds Trilogy disc | for Classic, Seasons and Rio | a disc image (`.iso`) of your Xbox 360 disc |
+| Title Update 2 | for Classic, Seasons and Rio | the Trilogy's update to version 0.0.2.2, from your console (`TU_10LC274_0000008000000.00000000000G2`) |
+| Anger Management, Fowl Tempered Pack | no | the Trilogy's two DLC packs, from your console's `415608E4\00000002` folder: either, both or neither |
+| Angry Birds Star Wars disc | for Star Wars | a disc image (`.iso`) of your Xbox 360 disc |
 
 Only the title ID is checked, so any good dump of these discs works. These are the images the ports were made and tested with:
 
@@ -104,15 +128,32 @@ Only the title ID is checked, so any good dump of these discs works. These are t
 | Angry Birds Trilogy (Classic, Seasons, Rio) | `415608E4` | `1A15DA04` | `0.0.0.2` | 7,838,695,424 bytes | `AA9F23082753DCF7FA7A43C1E336BA0FB898F03B` | about 1.3 GB |
 | Angry Birds Star Wars | `41560901` | `116000C4` | `0.0.0.2` | 7,838,695,424 bytes | `076C847F6CCE7BB536D42937C05CB5EA2D02123A` | about 1.3 GB |
 
-The launcher's install screen shows every detail for each disc, MD5 and CRC32 too. To check a disc image yourself, run this in PowerShell and compare the result with the SHA1 above:
+Title Update 2 is 4,104,192 bytes, SHA1 `20E00E11E8894A981F752AA10B331F4F106B9397`. The launcher checks the title ID and version of every file before it installs, and tells you if one is not the right one. To check a disc image yourself, run this in PowerShell and compare the result with the SHA1 above:
 
 ```powershell
 Get-FileHash "C:\Games\Angry Birds Trilogy (USA, Europe) (En,Fr,De,Es,It).iso" -Algorithm SHA1
 ```
 
+We can't provide, link to or help you find game files.
+
+### Linux and Steam Deck
+
+**This is a native Linux program**, not the Windows version under a translation layer, with the Vulkan renderer.
+
+1. Download **AngryBirdsCollection-v...-linux-x86_64.AppImage** from the [latest release](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases/latest) and put it in a folder of its own.
+2. In your file manager, open its Properties and allow it to run as a program, or run `chmod +x` on it in a terminal.
+3. Start it and press **Play** on a game, as on Windows.
+4. To play from Steam's Game Mode, use **Add to Steam** on the launcher's Home screen, which also adds the artwork.
+
+Everything the collection writes goes in an `angry_birds_collection` folder beside the AppImage, graphics driver caches included: nothing goes in your home folder's `.config`, `.cache` or `.local`. A `.tar.xz` of the same files is in the release too, for anyone who prefers a plain folder (run `AppRun` in it; it keeps its data inside itself).
+
+### RecompLauncher
+
+The collection works with [RecompLauncher](https://recomplauncher.com). It reads `recomplauncher.json` from the release: RecompLauncher asks for your two disc images, Title Update 2 and the DLC packs, the collection installs them and builds its shaders without opening a window, and each of the four games gets its own tile. Everything then lives in RecompLauncher's own folder for the collection, and updates are left to RecompLauncher.
+
 ## The launcher
 
-Everything is set up before a game starts, with a controller. Each game has its own page and its own settings.
+Everything is set up before a game starts, with a controller. Each game has its own page and its own settings, and each setting has a panel beside it that says what it does.
 
 <table>
 <tr>
@@ -123,7 +164,7 @@ Everything is set up before a game starts, with a controller. Each game has its 
 - **All four games** side by side, with their box art and artwork
 - Each game shows at a glance whether it's **ready to play**, its version and your **achievements**
 - **Settings** for the launcher, and **Other TRG Projects**
-- **Add to Steam**: adds the collection to your Steam library as a non Steam game, with its own artwork (cover, banner, header, logo and icon), and switches Steam Input off for it so your controller keeps working. Steam closes for a moment while it's added and opens again afterwards; once it's in your library the button opens Steam instead
+- **Add to Steam**: adds the collection to your Steam library as a non Steam game, with its own artwork (cover, banner, header, logo and icon), and switches Steam Input off for it so your controller keeps working
 - **Discord**: joins the official server
 - Plays with a **controller**, with interface sounds
 
@@ -141,35 +182,37 @@ Everything is set up before a game starts, with a controller. Each game has its 
 <td width="55%"><img src="docs/images/launcher-game.jpg" alt="A game's page"></td>
 </tr>
 <tr>
-<td><img src="docs/images/launcher-install.jpg" alt="Install from your disc"></td>
+<td><img src="docs/images/launcher-install.jpg" alt="Set up from your disc"></td>
 <td valign="middle">
 
-### Install from your own disc
+### Set up from your own files
 - The launcher **finds disc images** on your PC by itself, or you **choose the file**
 - A card shows **exactly which disc works**: title ID, media ID, version, size, SHA1, MD5 and CRC32
-- It checks the disc really is that game, then copies the files with a progress bar
+- It checks the disc really is that game, then copies the files, adds **Title Update 2** and any **DLC**, and builds the **shaders**
 
 </td>
 </tr>
 <tr>
 <td valign="middle">
 
-### Display
+### Display and Graphics
 - **Fullscreen** or **windowed**, **choose the monitor**, vertical sync
 - **Resolution**: 720p, 1080p, 1440p, 4K or your screen. The game is drawn at that size, and a window opens at it
 - **Frame rate**, for each game on its own: 30, **60** (the default), 90, 120 or **no limit**. The game still runs at the right speed
 - **Keep the original shape** with black bars, or stretch to fill
+- A **frame counter** in the corner (F3 while you play)
+- **FXAA** and **texture filtering** up to 16x
 
 </td>
 <td width="55%"><img src="docs/images/launcher-display.jpg" alt="Display page"></td>
 </tr>
 <tr>
-<td><img src="docs/images/launcher-graphics.jpg" alt="Graphics page"></td>
+<td><img src="docs/images/launcher-addons.jpg" alt="Add-ons page"></td>
 <td valign="middle">
 
-### Graphics
-- **Upscaler**: AMD FSR 1 or NVIDIA NIS, with Native, Quality, Balanced and Performance modes, worked out from the resolution you chose
-- **FXAA** and **texture filtering** up to 16x
+### Add-ons
+- Install **Title Update 2** again, and add or take out the **Anger Management** and **Fowl Tempered** packs at any time
+- Anger Management adds Seasons' Ham'o'ween; Fowl Tempered adds more episodes to Classic and Seasons
 
 </td>
 </tr>
@@ -177,9 +220,8 @@ Everything is set up before a game starts, with a controller. Each game has its 
 <td valign="middle">
 
 ### Achievements
-- All **50 achievements** of each disc, with their pictures and gamerscore
-- **Notifications in game** when you unlock one, with their sound on or off and its volume
-- A **test button** to see and hear it
+- Every achievement of each disc, with their pictures and gamerscore
+- A **pop-up in game** when you unlock one, with the **TRG chime**, its sound on or off and its volume
 
 </td>
 <td width="55%"><img src="docs/images/launcher-achievements.jpg" alt="Achievements page"></td>
@@ -196,9 +238,13 @@ Everything is set up before a game starts, with a controller. Each game has its 
 </tr>
 </table>
 
+### No shader stutter
+
+The games need their effects (shaders) built for your graphics card before they can appear, which used to cause short pauses the first time you saw each one. Now the launcher builds them straight after setup: it starts the game out of sight, plays through its menus and into a first level by itself for under a minute, and shows the progress on its own screen. The game window never appears while this happens. Before every start the launcher checks the shaders, and builds them again if anything has damaged them. **Settings > Shaders** builds them again at any time.
+
 ### Saves and updates
 
-Each game's **Saves and install** page backs up your saves and restores them, opens the save, backup and game folders, reinstalls from your disc or removes the game. When the launcher opens it checks GitHub for new versions of itself and of each game and **installs them by themselves**, restarting into a new launcher once nothing else is going on; your games, saves and settings stay as they are. Turn that off in the launcher's own **Settings**.
+Each game's **Saves and install** page backs up your saves and restores them, opens the save, backup and game folders, reinstalls from your disc or removes the game. When the launcher opens it checks GitHub for new versions of itself and of each game and **installs them by themselves**, with every file checked against the release's checksums, restarting into a new launcher once nothing else is going on. Your game files, add-ons, saves and settings stay as they are. Turn that off in the launcher's own **Settings**. Under RecompLauncher, RecompLauncher handles updates instead.
 
 ## Xbox 360 vs PC
 
@@ -206,36 +252,50 @@ Each game's **Saves and install** page backs up your saves and restores them, op
 | --- | :---: | :---: |
 | Resolution | 1280 x 720 | 720p, 1080p, 1440p or 4K |
 | Frame rate | 60 fps | 30, 60, 90, 120 or no limit, for each game |
-| Upscaling | none | AMD FSR 1 or NVIDIA NIS, four modes each |
 | Anti aliasing | console | FXAA, or higher resolutions |
 | Texture filtering | console | up to 16x |
 | Display | TV | borderless fullscreen or windowed, any monitor |
 | Startup | logos, intro movies, a menu to pick the game | straight into the game you picked |
-| Achievements | console | notifications in game, with sound |
+| Title update | downloaded on Xbox Live | built in |
+| DLC | bought on Xbox Live | from your own copies |
+| Achievements | console | a pop-up in game, with the TRG chime |
 | Four games | two discs | one launcher |
 
 ## Good to know
+
+### Coming from v0.1.0
+
+Update from the v0.1.0 launcher as usual: it installs 2.0 into the same folder and restarts into the new launcher. Your installed games and their settings are already where 2.0 keeps them, and your saves are copied in from `Documents\ab_trilogy` and `Documents\ab_starwars` (the old copy is left as it was). Then set up Title Update 2 for Classic, Seasons and Rio, which 2.0 needs, and any DLC packs. You can also download 2.0 fresh, unzip it to a new folder and press **Play** on each game.
 
 ### Hotkeys
 
 | Key | Action |
 | --- | --- |
 | Hold <kbd>Back</kbd> + <kbd>Start</kbd>, or hold <kbd>Esc</kbd> | back to the launcher while playing |
+| <kbd>F3</kbd> | shows and hides the frame counter while playing |
 | <kbd>F11</kbd> | the launcher fullscreen or windowed |
 
 ### Multiplayer in Star Wars
 
 The Star Wars disc this port was made from has no multiplayer content, so its Multiplayer button does nothing.
 
+### Antivirus
+
+Every release is scanned before it's published, and each release's notes link the scans of its own files. If an antivirus program that isn't up to date flags the collection, it's a false positive: update the antivirus to its latest version.
+
 ### Reporting a problem
 
-Please open an [issue](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/issues) with the game, what happened, your CPU, graphics card and the resolution and frame rate you play at, or ask on the [Discord](https://discord.gg/8eakYSvBZS).
+Each game's log is in `games\ab_trilogy\logs` or `games\ab_starwars\logs` inside the collection's folder (in `angry_birds_collection` beside the AppImage on Linux); **Saves and install** opens the game folder in one click. Please attach the newest log to an [issue](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/issues) with the game, what happened, your CPU, graphics card and the resolution and frame rate you play at, or ask on the [Discord](https://discord.gg/8eakYSvBZS).
 
 ## About the games
 
 *Angry Birds Trilogy* brought *Angry Birds*, *Angry Birds Seasons* and *Angry Birds Rio* to consoles in 2012, rebuilt for the TV with new levels. *Angry Birds Star Wars* followed in 2013. Both games were made with Rovio Entertainment and published by Activision; Trilogy was developed by Housemarque and Star Wars by Exient.
 
-Until now the only way to play these console versions was on a console. This collection runs all four games natively on Windows, starts each one on its own, and adds the options you would expect from a PC release.
+Until now the only way to play these console versions was on a console. This collection runs all four games natively on Windows and Linux, starts each one on its own, and adds the options you would expect from a PC release.
+
+### How it works
+
+No emulator runs while you play. The Xbox 360 runs PowerPC code, and a recompiler translates every function of each game's program, read from your own disc (the Trilogy's with Title Update 2 applied), into code a PC processor runs directly. The ReXGlue SDK then runs it, drawing with DirectX 12 on Windows and Vulkan on Linux. Version 0.1.0 came out in October 2026; version 2.0 moves the collection to ReXGlue SDK v0.12.
 
 <details>
 <summary><b>Building from source (for developers)</b></summary>
@@ -247,12 +307,13 @@ See [BUILDING.md](BUILDING.md). The game code is generated from each disc's own 
 ## Credits
 
 - **Angry Birds Trilogy** (Classic, Seasons and Rio) by Rovio Entertainment and Housemarque, and **Angry Birds Star Wars** by Rovio Entertainment and Exient, both published by Activision.
+- **The team**: TekRantGaming (project lead).
 - [**ReXGlue SDK**](https://github.com/rexglue/rexglue-sdk), which does the code translation and runs the games, built on the work of [**Xenia**](https://github.com/xenia-project/xenia) and [**XenonRecomp**](https://github.com/hedge-dev/XenonRecomp).
-- [**Dear ImGui**](https://github.com/ocornut/imgui), [**SDL**](https://www.libsdl.org) and [**stb**](https://github.com/nothings/stb) for the launcher.
-- The [**TRG Launcher**](https://github.com/TekRantGaming/trg-launcher) (dashboard, updater and settings), shared by the TekRantGaming ports.
+- The launcher is the [**TRG Launcher**](https://github.com/TekRantGaming/trg-launcher), built with [**Dear ImGui**](https://github.com/ocornut/imgui), [**SDL**](https://www.libsdl.org) and [**stb**](https://github.com/nothings/stb). Their licences come with the download, in the `licenses` folders.
+- [**RecompLauncher**](https://recomplauncher.com).
 - Game artwork in the launcher from [**SteamGridDB**](https://www.steamgriddb.com), downloaded when the launcher runs. The Add to Steam artwork is made from Angry Birds Trilogy's artwork on SteamGridDB.
 - The Discord and Steam marks from [**Simple Icons**](https://simpleicons.org) (CC0). Discord and Steam are trademarks of their owners.
-- Upscaling: [**AMD FidelityFX Super Resolution 1**](https://github.com/GPUOpen-Effects/FidelityFX-FSR) and the [**NVIDIA Image Scaling SDK**](https://github.com/NVIDIAGameWorks/NVIDIAImageScaling), both MIT licensed.
+- **Everyone** who tested the collection, reported a problem or suggested a feature on the Discord.
 
 > [!NOTE]
 > **AI disclosure:** this collection was made almost entirely with Claude Code (Anthropic). The repository owner directed and tested the work; the AI did the analysis, code, tools and documentation.
