@@ -1,0 +1,27 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION AB_VERSION_COMMAS
+PRODUCTVERSION AB_VERSION_COMMAS
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080904B0"
+    BEGIN
+      VALUE "CompanyName", "TekRantGaming"
+      VALUE "FileDescription", "Angry Birds Star Wars (Angry Birds: The Re-Hatched Collection)"
+      VALUE "FileVersion", AB_VERSION
+      VALUE "ProductName", "Angry Birds: The Re-Hatched Collection"
+      VALUE "ProductVersion", AB_VERSION
+      VALUE "InternalName", "ab_starwars"
+      VALUE "LegalCopyright", "Copyright (C) 2026 TekRantGaming. Angry Birds (C) Rovio Entertainment Corporation. Star Wars (C) Lucasfilm Ltd."
+      VALUE "OriginalFilename", "ab_starwars.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0809, 1200
+  END
+END

@@ -3,12 +3,12 @@
 // The logos are the menu script Screen_Splash (screen_splash.lua). Its routine waits for streaming (Wait_Condition with
 // Is_Streaming), starts the audio, shows Rovio, Activision, Fox and Blue Sky and the autosave notice through its local
 // Fade_In_Out (the globals Items_Fade, then Wait), waits for the audio to load and then replaces itself with
-// Screen_Title. So at the first call of Is_Streaming (sub_825691D0, before anything is shown) the script below makes
+// Screen_Title. So at the first call of Is_Streaming (sub_82558810, before anything is shown) the script below makes
 // Items_Fade and Wait do nothing until Screen_Title is called: the items stay transparent, the loading still happens,
 // and the title comes as soon as the game is ready. (The game's -nosplash option only reaches the scripts as a flag
 // they do not read.)
 //
-// As a fallback, until the title first shows, the pad hook (input.cpp) taps A on user 0 every 0.4 s, which is how a
+// As a fallback, until the title first shows, the pad hook (hooks_input.cpp) taps A on user 0 every 0.4 s, which is how a
 // player skips each logo. The title marks itself: TitleShown() is called from direct_start.cpp at the first call of the
 // C function behind User_Button_Was_Released (the title waiting for Start; the logo screens use
 // User_Button_Was_Pressed). A minute and a half after the first tap it stops in any case.
@@ -18,11 +18,12 @@
 #include <cstdint>
 #include <string>
 
-#include <rex/cvar.h>
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
 
-REXCVAR_DEFINE_BOOL(ab_skip_intros, true, "Collection", "Skip the logos and intro movies at startup");
+#include "settings.h"
+#include "trilogy.h"
 
 namespace abt {
 namespace {
@@ -31,11 +32,11 @@ std::atomic<bool> g_title{false};
 }  // namespace
 
 void TitleShown() {
-  if (!g_title.exchange(true) && REXCVAR_GET(ab_skip_intros)) REXLOG_INFO("ABT: title shown, intros skipped");
+  if (!g_title.exchange(true) && ab::Settings().skip_intros.Get()) REXLOG_INFO("ABT: title shown, intros skipped");
 }
 
 uint16_t SkipIntroButtons() {
-  if (g_title.load() || !REXCVAR_GET(ab_skip_intros)) return 0;
+  if (g_title.load() || !ab::Settings().skip_intros.Get()) return 0;
   static const Clock::time_point start = Clock::now();
   const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
   if (ms > 90000) return 0;
@@ -44,16 +45,11 @@ uint16_t SkipIntroButtons() {
 
 }  // namespace abt
 
-namespace abt {
-bool RunLuaChunk(PPCContext& ctx, uint8_t* base, uint32_t L, const std::string& source);  // direct_start.cpp
-int32_t LuaGlobalType(PPCContext& ctx, uint8_t* base, uint32_t L, const char* name);     // direct_start.cpp
-}  // namespace abt
-
-// sub_825691D0: the C function behind the Lua global Is_Streaming (r3 = lua_State).
-REX_EXTERN(__imp__sub_825691D0);
-REX_HOOK_RAW(sub_825691D0) {
+// sub_82558810 (0x825691D0 before the title update): the C function behind the Lua global Is_Streaming (r3 = lua_State).
+REX_EXTERN(__imp__sub_82558810);
+REX_HOOK_RAW(sub_82558810) {
   static bool done = false;
-  if (!done && REXCVAR_GET(ab_skip_intros)) {
+  if (!done && ab::Settings().skip_intros.Get()) {
     const uint32_t L = ctx.r3.u32;
     static const std::string kScript = R"lua(
 if ABT_SPLASH_SKIP == nil and type(Items_Fade) == "function" and type(Wait) == "function"
@@ -76,5 +72,5 @@ end
       done = true;
     }
   }
-  __imp__sub_825691D0(ctx, base);
+  __imp__sub_82558810(ctx, base);
 }

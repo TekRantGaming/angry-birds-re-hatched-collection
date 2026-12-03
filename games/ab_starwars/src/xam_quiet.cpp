@@ -6,8 +6,9 @@
 
 #include <atomic>
 
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
 
 extern "C" REX_FUNC(__imp__XamXStudioRequest) {
   (void)base;

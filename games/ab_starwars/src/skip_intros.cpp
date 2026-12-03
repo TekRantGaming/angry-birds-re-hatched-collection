@@ -9,7 +9,7 @@
 // reads a null pointer). The A taps below end both as soon as they can.
 //
 // MainMenu then waits for Start, and PlayModeMenu (Play Mode Selection) offers only Single Player, as Multiplayer is
-// not in this release (no_multiplayer.cpp). Until the game switches to EpisodeSelection, the pad hook (input.cpp) taps
+// not in this release (no_multiplayer.cpp). Until the game switches to EpisodeSelection, the pad hook (hooks_input.cpp) taps
 // A on user 0 every 0.4 s, which presses Start and then Single Player as a player would. Back from the episode select
 // returns to Play Mode Selection as usual. The screens mark themselves from no_multiplayer.cpp. A minute and a half
 // after the first tap it stops in any case.
@@ -19,11 +19,12 @@
 #include <cstdint>
 #include <cstring>
 
-#include <rex/cvar.h>
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
 
-REXCVAR_DEFINE_BOOL(ab_skip_intros, true, "Collection", "Skip the logos and intro movies at startup");
+#include "settings.h"
+#include "starwars.h"
 
 namespace absw {
 namespace {
@@ -41,15 +42,15 @@ bool IsShownStep(const char* name) {
 
 void TitleShown() {
   static std::atomic<bool> logged{false};
-  if (!logged.exchange(true) && REXCVAR_GET(ab_skip_intros)) REXLOG_INFO("ABSW: title shown, pressing Start");
+  if (!logged.exchange(true) && ab::Settings().skip_intros.Get()) REXLOG_INFO("ABSW: title shown, pressing Start");
 }
 
 void MenuShown() {
-  if (!g_menu.exchange(true) && REXCVAR_GET(ab_skip_intros)) REXLOG_INFO("ABSW: episode select shown, intros skipped");
+  if (!g_menu.exchange(true) && ab::Settings().skip_intros.Get()) REXLOG_INFO("ABSW: episode select shown, intros skipped");
 }
 
 uint16_t SkipIntroButtons() {
-  if (g_menu.load() || !REXCVAR_GET(ab_skip_intros)) return 0;
+  if (g_menu.load() || !ab::Settings().skip_intros.Get()) return 0;
   static const Clock::time_point start = Clock::now();
   const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count();
   if (ms > 90000) return 0;
@@ -67,7 +68,7 @@ REX_HOOK_RAW(sub_822E71D8) {
 
 REX_EXTERN(__imp__sub_821C0958);
 REX_HOOK_RAW(sub_821C0958) {
-  if (absw::g_listing_steps && REXCVAR_GET(ab_skip_intros)) {
+  if (absw::g_listing_steps && ab::Settings().skip_intros.Get()) {
     const char* name = reinterpret_cast<const char*>(base + ctx.r4.u32);
     if (absw::IsShownStep(name)) {
       REXLOG_INFO("ABSW: start sequence step {} skipped", name);

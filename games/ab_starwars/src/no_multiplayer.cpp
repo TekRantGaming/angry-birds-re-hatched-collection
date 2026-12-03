@@ -9,8 +9,11 @@
 #include <cstdint>
 #include <string>
 
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
+
+#include "starwars.h"
 
 namespace {
 
@@ -29,10 +32,6 @@ std::string SceneName(const uint8_t* base, uint32_t object) {
 
 }  // namespace
 
-namespace absw {
-void TitleShown();  // skip_intros.cpp
-void MenuShown();   // skip_intros.cpp
-}
 
 REX_EXTERN(__imp__sub_82256830);
 REX_HOOK_RAW(sub_82256830) {

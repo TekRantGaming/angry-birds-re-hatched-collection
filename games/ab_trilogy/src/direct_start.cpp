@@ -6,7 +6,7 @@
 // 1), Scroll_Transition_Right("menu_episode_select")). The game's own -game: option only works in debug builds with
 // -level:, so this does what the player would do, through the game's Lua:
 //   * The title calls User_Button_Was_Released({BUTTON_START, BUTTON_ACCEPT}) every frame and goes on with the user it
-//     returns. While it waits, ABT_PRESS_START is set and the pad hook (input.cpp) presses Start on user 0 in short
+//     returns. While it waits, ABT_PRESS_START is set and the pad hook (hooks_input.cpp) presses Start on user 0 in short
 //     taps, as the player would.
 //   * The wheel's on_enter calls Check_For_DLC(screen) on its first entry (only screen_main.lua uses it; it pushes the
 //     DLC screen and returns true when there is DLC to check). Right after that, on its first call (the wheel's first entry),
@@ -16,11 +16,11 @@
 //     you must be connected to Xbox LIVE"); its OK only runs the callback, screen:Pop_Screen(""). The direct start
 //     answers it for the player: the first time, that notice is not opened (owner decision, 28 Oct 2026).
 // All are wrappers around the game's globals, installed once from the first call of the C function behind
-// User_Button_Was_Released (sub_82567108, which gives the Lua state) after the menu scripts have loaded. A Lua error
+// User_Button_Was_Released (sub_82556740, which gives the Lua state) after the menu scripts have loaded. A Lua error
 // raised under a host hook does not come back to the game, so nothing here raises one.
 //
-// Guest Lua 5.1 functions used: luaL_loadstring sub_825895D8, lua_pcall sub_825881C8, lua_getfield sub_82587AC0,
-// lua_type sub_82586FB0, lua_settop sub_82586CF8, lua_tolstring sub_825873D8 (found from run_script, sub_8258AD88, and
+// Guest Lua 5.1 functions used: luaL_loadstring sub_825739C0, lua_pcall sub_825725B0, lua_getfield sub_82571EA8,
+// lua_type sub_82571398, lua_settop sub_825710E0, lua_tolstring sub_825717C0 (title update addresses; found from run_script, sub_82574F80, and
 // the order of lapi.c). Scripts were read with ABT_DEV_FIND and tools\luadis.py.
 
 #include <atomic>
@@ -29,19 +29,18 @@
 #include <cstring>
 #include <string>
 
-#include <rex/cvar.h>
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
 
-REXCVAR_DEFINE_STRING(abt_start_game, "", "Angry Birds Trilogy",
-                      "Start straight into one game: classic, rio or seasons (empty: the Trilogy menu)");
+#include "trilogy.h"
 
-REX_EXTERN(sub_825895D8);  // luaL_loadstring(L, s)
-REX_EXTERN(sub_825881C8);  // lua_pcall(L, nargs, nresults, errfunc)
-REX_EXTERN(sub_82587AC0);  // lua_getfield(L, index, k)
-REX_EXTERN(sub_82586FB0);  // lua_type(L, index)
-REX_EXTERN(sub_82586CF8);  // lua_settop(L, index)
-REX_EXTERN(sub_825873D8);  // lua_tolstring(L, index, len)
+REX_EXTERN(sub_825739C0);  // luaL_loadstring(L, s)
+REX_EXTERN(sub_825725B0);  // lua_pcall(L, nargs, nresults, errfunc)
+REX_EXTERN(sub_82571EA8);  // lua_getfield(L, index, k)
+REX_EXTERN(sub_82571398);  // lua_type(L, index)
+REX_EXTERN(sub_825710E0);  // lua_settop(L, index)
+REX_EXTERN(sub_825717C0);  // lua_tolstring(L, index, len)
 
 namespace abt {
 namespace {
@@ -141,9 +140,9 @@ class GuestCalls {
 // The type of a Lua global (lua_type: -1 none, 0 nil, 1 boolean, 4 string, ...).
 int32_t Global(PPCContext& ctx, uint8_t* base, uint32_t L, const char* name) {
   GuestCalls g(ctx, base);
-  g.Call(sub_82587AC0, L, uint32_t(kLuaGlobals), g.String(name));
-  const int32_t type = int32_t(g.Call(sub_82586FB0, L, uint32_t(-1)));
-  g.Call(sub_82586CF8, L, uint32_t(-2));  // pop it
+  g.Call(sub_82571EA8, L, uint32_t(kLuaGlobals), g.String(name));
+  const int32_t type = int32_t(g.Call(sub_82571398, L, uint32_t(-1)));
+  g.Call(sub_825710E0, L, uint32_t(-2));  // pop it
   return type;
 }
 
@@ -153,18 +152,18 @@ void Install(PPCContext& ctx, uint8_t* base, uint32_t L, const char* game) {
   {
     GuestCalls g(ctx, base);
     const uint32_t src = g.String(InstallScript(game));
-    if (g.Call(sub_825895D8, L, src) != 0) {
-      const uint32_t p = g.Call(sub_825873D8, L, uint32_t(-1));
+    if (g.Call(sub_825739C0, L, src) != 0) {
+      const uint32_t p = g.Call(sub_825717C0, L, uint32_t(-1));
       REXLOG_ERROR("ABT: direct start script did not compile: {}", p ? reinterpret_cast<const char*>(base + p) : "?");
-      g.Call(sub_82586CF8, L, uint32_t(-2));
+      g.Call(sub_825710E0, L, uint32_t(-2));
       g_install_tries = -1;  // do not try again
       return;
     }
-    g.Call(sub_825881C8, L, 0, 0, 0);
+    g.Call(sub_825725B0, L, 0, 0, 0);
   }
   if (Global(ctx, base, L, "ABT_DIRECT_GAME") > 0) {
     g_installed = true;
-    REXLOG_INFO("ABT: direct start into {} is set up", REXCVAR_GET(abt_start_game));
+    REXLOG_INFO("ABT: direct start into {} is set up", Trilogy().start_game.Get());
   } else if (++g_install_tries == 1) {
     REXLOG_INFO("ABT: direct start waits for the menu scripts");
   }
@@ -172,22 +171,31 @@ void Install(PPCContext& ctx, uint8_t* base, uint32_t L, const char* game) {
 
 }  // namespace
 
+TrilogySettings& Trilogy() {
+  static TrilogySettings settings;
+  return settings;
+}
+
+rex::Result<void> RegisterTrilogySettings(rex::SettingsRegistry& registry) {
+  if (auto r = registry.Register(Trilogy()); !r) return r;
+  registry.AddAlias("abt_start_game", "abt.start_game");
+  return {};
+}
+
 // For skip_intros.cpp: runs a Lua chunk on L (false when it did not compile; it must not raise), and a global's type.
 bool RunLuaChunk(PPCContext& ctx, uint8_t* base, uint32_t L, const std::string& source) {
   GuestCalls g(ctx, base);
-  if (g.Call(sub_825895D8, L, g.String(source)) != 0) {
-    g.Call(sub_82586CF8, L, uint32_t(-2));
+  if (g.Call(sub_825739C0, L, g.String(source)) != 0) {
+    g.Call(sub_825710E0, L, uint32_t(-2));
     return false;
   }
-  g.Call(sub_825881C8, L, 0, 0, 0);
+  g.Call(sub_825725B0, L, 0, 0, 0);
   return true;
 }
 int32_t LuaGlobalType(PPCContext& ctx, uint8_t* base, uint32_t L, const char* name) { return Global(ctx, base, L, name); }
 
-// Buttons the direct start presses on user 0 right now (for input.cpp): Start in 0.15 s taps every 0.6 s while the title
+// Buttons the direct start presses on user 0 right now (for hooks_input.cpp): Start in 0.15 s taps every 0.6 s while the title
 // waits for it (each title frame asks again; the taps end half a second after it stops).
-void TitleShown();  // skip_intros.cpp
-
 uint16_t DirectStartButtons() {
   const int64_t ms = NowMs();
   if (ms >= g_press_until_ms.load()) return 0;
@@ -196,7 +204,7 @@ uint16_t DirectStartButtons() {
 
 void DirectStartFrame(PPCContext& ctx, uint8_t* base) {
   static bool title_done = false;
-  const char* game = GameGlobal(REXCVAR_GET(abt_start_game));
+  const char* game = GameGlobal(Trilogy().start_game.Get());
   if (!game || title_done) return;
   const uint32_t L = ctx.r3.u32;
   if (!g_installed && g_install_tries >= 0) Install(ctx, base, L, game);
@@ -213,10 +221,10 @@ void DirectStartFrame(PPCContext& ctx, uint8_t* base) {
 
 }  // namespace abt
 
-// sub_82567108: the C function behind the Lua global User_Button_Was_Released (r3 = lua_State; the title calls it).
-REX_EXTERN(__imp__sub_82567108);
-REX_HOOK_RAW(sub_82567108) {
+// sub_82556740: the C function behind the Lua global User_Button_Was_Released (r3 = lua_State; the title calls it).
+REX_EXTERN(__imp__sub_82556740);
+REX_HOOK_RAW(sub_82556740) {
   abt::TitleShown();  // skip_intros.cpp: the logos are over
   abt::DirectStartFrame(ctx, base);
-  __imp__sub_82567108(ctx, base);
+  __imp__sub_82556740(ctx, base);
 }

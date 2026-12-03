@@ -12,6 +12,9 @@ games/*/generated/
 
 # --- SDK, downloads and build output ---
 games/*/tools/rexglue/
+# The ReXGlue SDK v0.12.0 release and LLVM, unpacked here by the build setup
+tools/rexglue/
+tools/llvm/
 games/*/out/
 build/
 dist/

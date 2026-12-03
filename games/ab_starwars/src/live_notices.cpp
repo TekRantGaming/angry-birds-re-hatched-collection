@@ -3,15 +3,17 @@
 // Connected: In order to view the leaderboards, you must be connected to Xbox LIVE" with one OK button, and it can
 // never be connected on PC. The owner never wants to see it (28 Oct 2026): a box whose text names Xbox LIVE is answered
 // at once with its focused button, as the runtime does with its `headless` setting, which is turned on for that one
-// call. Every other box still shows (and the controller answers it, dialog_pad.cpp). Each box is logged.
+// call. Every other box still shows (the SDK's own box, which the controller answers). Each box is logged.
 
 #include <cstdint>
 #include <string>
 #include <string_view>
 
-#include <rex/cvar.h>
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
+
+#include "starwars.h"
 
 namespace {
 
@@ -30,10 +32,10 @@ uint32_t GuestU32(const uint8_t* base, uint32_t a) {
   return uint32_t(base[a]) << 24 | uint32_t(base[a + 1]) << 16 | uint32_t(base[a + 2]) << 8 | base[a + 3];
 }
 
-// The runtime's `headless` setting (defined in the runtime, so set through the registry).
+// The runtime's kernel.headless setting, through the registry.
 void SetHeadless(bool on) {
-  for (auto& e : rex::cvar::GetRegistry())
-    if (e.name == "headless") e.setter(on ? "true" : "false");
+  if (rex::SettingsRegistry* r = absw::Registry())
+    (void)r->SetText(rex::SettingLayer::kRuntime, "kernel.headless", on ? "true" : "false");
 }
 
 }  // namespace

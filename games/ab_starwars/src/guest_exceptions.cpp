@@ -6,8 +6,10 @@
 #include <cstdint>
 #include <string>
 
-#include <rex/hook.h>
-#include <rex/logging.h>
+#include <rex/logging/logger.h>
+#include <rex/ppc/hook.h>
+#include <rex/ppc/recompiled_code.h>
+#include <format>
 
 #if defined(_WIN32)
 #include <intrin.h>
@@ -59,7 +61,7 @@ extern "C" REX_FUNC(__imp__RtlRaiseException) {
   for (uint32_t frame = ctx.r1.u32, i = 0; frame && i < 10; ++i) {
     const uint32_t back = U32(base, frame);
     if (!back || back <= frame) break;
-    callers += fmt::format(" {:08X}", U32(base, back - 8));
+    callers += std::format(" {:08X}", U32(base, back - 8));
     frame = back;
   }
   // Text the thrown object points to (its message), for the log.

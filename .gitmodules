@@ -1,0 +1,4 @@
+[submodule "third_party/trg-launcher"]
+	path = third_party/trg-launcher
+	url = https://github.com/TekRantGaming/trg-launcher.git
+	branch = portable-and-recomplauncher
