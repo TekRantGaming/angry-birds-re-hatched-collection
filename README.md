@@ -24,6 +24,7 @@
 [![Downloads](https://img.shields.io/github/downloads/TekRantGaming/angry-birds-re-hatched-collection/total?style=flat-square&color=e2231a&labelColor=3a0a06)](https://github.com/TekRantGaming/angry-birds-re-hatched-collection/releases)
 ![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20Steam%20Deck-5b7a8c?style=flat-square&labelColor=3a0a06)
 ![Games](https://img.shields.io/badge/games-4-ffc72c?style=flat-square&labelColor=3a0a06)
+[![Licence](https://img.shields.io/badge/licence-GPL%203.0-6b3a4a?style=flat-square&labelColor=3a0a06)](LICENSE)
 
 <br>
 
@@ -303,6 +304,14 @@ No emulator runs while you play. The Xbox 360 runs PowerPC code, and a recompile
 See [BUILDING.md](BUILDING.md). The game code is generated from each disc's own `default.xex`, so building a game needs your own disc too.
 
 </details>
+
+## License
+
+The port's own source code is licensed under the [**GNU General Public License version 3**](LICENSE) (GPL 3.0 only).
+
+- **Additional permission** (section 7 of the GPL): you may combine this code with the games' recompiled code and the ReXGlue SDK, and share the result, even though they are under other licences. The GPL still applies to the port's own code.
+- The games' data, the recompiled code made from the games' executables and the ReXGlue SDK are not part of this repository and are not covered by this licence.
+- Third party code keeps its own licence: the [TRG Launcher](https://github.com/TekRantGaming/trg-launcher) (in `third_party/trg-launcher`), and the notices of everything the release is built from come with the download, in the `licenses` folders.
 
 ## Credits
 
