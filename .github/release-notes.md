@@ -35,9 +35,9 @@ Clean scans for this release:
 - AngryBirdsCollection-v2.0.0-windows-x64.zip: [VirusTotal](SCAN-LINK-ZIP)
 
 ### SHA-256
-- `AngryBirdsCollection-v2.0.0-windows-x64.zip`: `SHA-WINDOWS-ZIP`
-- `AngryBirdsCollection-v2.0.0-linux-x86_64.AppImage`: `SHA-APPIMAGE`
-- `AngryBirdsCollection-v2.0.0-linux-x86_64.tar.xz`: `SHA-TARXZ`
+- `AngryBirdsCollection-v2.0.0-windows-x64.zip`: `abc0cd005b6faa9b312b1720b6591eaa455d223384afe062f90d59a85d8c4593`
+- `AngryBirdsCollection-v2.0.0-linux-x86_64.AppImage`: `fb571f087c89935b544b6c3f947ba1634141db445bc5f7cc28447ea7524510f0`
+- `AngryBirdsCollection-v2.0.0-linux-x86_64.tar.xz`: `cf5c3ac182b2860452659a3f790ffe695295837203dfbbec3ec4dce20a04eb48`
 
 The same hashes are in `SHA256SUMS.txt` in the release.
 

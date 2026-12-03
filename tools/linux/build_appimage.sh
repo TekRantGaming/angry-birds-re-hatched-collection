@@ -148,7 +148,7 @@ for f in "$BIN/angry_birds_launcher" "$BIN/ab_trilogy" "$BIN/ab_starwars" "$BIN/
     exit 1
   fi
 done
-GLIBC="$(objdump -T "$BIN/"* 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
+GLIBC="$(find "$BIN" -maxdepth 1 -type f -exec objdump -T {} + 2>/dev/null | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)"
 echo "glibc needed: $GLIBC"
 case "$GLIBC" in GLIBC_2.39|GLIBC_2.4[0-9]) echo "error: newer than glibc 2.38 (recomplauncher.json says 2.38)" >&2; exit 1 ;; esac
 
