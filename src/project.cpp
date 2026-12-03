@@ -27,7 +27,6 @@
 #include <shlobj.h>
 #endif
 
-#include "logo_png.h"
 
 namespace {
 
@@ -113,8 +112,8 @@ trg::hub::ProjectConfig AngryBirds() {
             "disc.";
   p.made_by = "Rovio with Housemarque (Trilogy, 2012) and Exient (Star Wars, 2013), for Activision";
   p.region = "USA (NTSC)";
-  p.logo_png = kAngryBirdsLogoPng;
-  p.logo_png_size = sizeof kAngryBirdsLogoPng;
+  // Home's logo ships beside the launcher (src/logo.png): packed into the exe it raised the antivirus scores.
+  p.logo_file = "art/logo.png";
 
   // Art from each game's SteamGridDB page (https://www.steamgriddb.com/game/<id>): the part of an image's address
   // after https://cdn2.steamgriddb.com/. The most liked of each kind; others on those pages, for swapping:

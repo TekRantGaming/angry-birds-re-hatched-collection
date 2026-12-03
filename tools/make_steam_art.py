@@ -1,5 +1,5 @@
 """Makes the Add to Steam artwork (launcher steam-art/: cover.png 600x900, wide.png 920x430, hero.png 1920x620,
-logo.png, icon.png 512x512), and the launcher's Home wordmark (art/logo.png, src/logo_png.h), from Angry Birds Trilogy's SteamGridDB artwork (owner's choice, 28 Oct 2026:
+logo.png, icon.png 512x512), and the launcher's Home wordmark (src/logo.png, shipped as art/logo.png), from Angry Birds Trilogy's SteamGridDB artwork (owner's choice, 28 Oct 2026:
 https://www.steamgriddb.com/game/33881), with the collection's name in place of "Trilogy".
 
 usage: python -I tools/make_steam_art.py   (from the launcher folder)
@@ -13,7 +13,6 @@ Sources in art/sgdb (downloaded from cdn2.steamgriddb.com, named by their addres
 They are third party artwork, so they and the result stay out of any repository until the owner decides.
 """
 import os
-import subprocess
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -91,11 +90,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     logo = make_logo()
     logo.save(os.path.join(OUT, 'logo.png'))
-    # The launcher's Home wordmark is the same logo (owner, 28 Oct 2026), 1400 wide, compiled in as src/logo_png.h.
-    home = os.path.join(ROOT, 'art', 'logo.png')
-    fit(logo, 1400).save(home)
-    tool = os.path.join(ROOT, 'trg-launcher', 'launcher2', 'tools', 'png_to_header.py')
-    subprocess.check_call([sys.executable, '-I', tool, home, os.path.join(ROOT, 'src', 'logo_png.h'), 'kAngryBirdsLogoPng'])
+    # The launcher's Home wordmark is the same logo (owner, 28 Oct 2026), 1400 wide. It ships beside the launcher as
+    # art/logo.png (tools/make_release.ps1): compiled into the exe it raised the antivirus scores.
+    fit(logo, 1400).save(os.path.join(ROOT, 'src', 'logo.png'))
 
     # Cover: the sky and birds of the Trilogy cover, its logo painted over with the sky above it, the new logo on top.
     cover = src('grid_bb9b8f636da01545487dd1da1f916492.png').resize((600, 900), Image.LANCZOS)

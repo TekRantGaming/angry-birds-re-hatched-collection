@@ -36,6 +36,8 @@ string(REPLACE "." "," _commas "${AB_VERSION}")
 
 if(WIN32)
   add_executable(angry_birds_launcher WIN32 src/project.cpp src/launcher.rc src/launcher.manifest)
+  # The icon is read by the resource compiler, which does not tell Ninja: a new icon would not be rebuilt in.
+  set_source_files_properties(src/launcher.rc PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/icon.ico")
   target_link_libraries(angry_birds_launcher PRIVATE shell32 ole32)  # v0.1.0's Documents folder (project.cpp)
 else()
   add_executable(angry_birds_launcher src/project.cpp)
