@@ -30,9 +30,11 @@ You can also download v2.0 fresh: unzip it to a new folder and press **Play** on
 ### Antivirus false positives
 Version 2.0 scans clean. Some antivirus programs that are not up to date may still flag angry_birds_launcher.exe as malware. This is a false positive: older machine learning detections can mistake parts of a program, such as its updater and its program icon, for something harmful. The fix is to update your antivirus to its latest version.
 
+If you use Kaspersky and cannot update it, Kaspersky's free online check (OpenTIP) shows the file is safe.
+
 Clean scans for this release:
-- angry_birds_launcher.exe: [VirusTotal](SCAN-LINK-LAUNCHER)
-- AngryBirdsCollection-v2.0.0-windows-x64.zip: [VirusTotal](SCAN-LINK-ZIP)
+- angry_birds_launcher.exe: [VirusTotal](https://www.virustotal.com/gui/file/0d57cfe7ea8701916523b3d669b1c7f50984dfe041f806bb7ae76a0072206cbc?nocache=1), [Kaspersky OpenTIP](https://opentip.kaspersky.com/0D57CFE7EA8701916523B3D669B1C7F50984DFE041F806BB7AE76A0072206CBC/?tab=upload)
+- AngryBirdsCollection-v2.0.0-windows-x64.zip: [VirusTotal](https://www.virustotal.com/gui/file/abc0cd005b6faa9b312b1720b6591eaa455d223384afe062f90d59a85d8c4593?nocache=1)
 
 ### SHA-256
 - `AngryBirdsCollection-v2.0.0-windows-x64.zip`: `abc0cd005b6faa9b312b1720b6591eaa455d223384afe062f90d59a85d8c4593`
